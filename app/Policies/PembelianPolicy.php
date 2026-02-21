@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\User;
+use App\Models\Pembelian;
+use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Facades\Auth;
+
+class PembelianPolicy
+{
+    /**
+     * Determine whether the user can view any models.
+     */
+    public function viewAny(User $user): bool
+    {
+        return true;
+    }
+    /**
+     * Menampilkan / Menghilangkan Tampilan Tabel Pembelian
+     */
+    public function view(User $user, Pembelian $pembelian): bool
+    {
+        return false;
+    }
+    /**
+     * Menampilkan / Menghilangkan Input Pembelian
+     */
+    public function create(User $user): bool
+    {
+        return Auth::user()->role === 'Admin';
+    }
+    /**
+     * Menampilkan / Menghilangkan Edit Pembelian
+     */
+    public function update(User $user, Pembelian $pembelian): bool
+    {
+        return Auth::user()->role === 'Admin';
+    }
+    /**
+     * Menampilkan / Menghilangkan Delete Pembelian
+     */
+    public function delete(User $user, Pembelian $pembelian): bool
+    {
+        return Auth::user()->role === 'Admin';
+    }
+    /**
+     * Determine whether the user can restore the model.
+     */
+    public function restore(User $user, Pembelian $pembelian): bool
+    {
+        return false;
+    }
+    /**
+     * Determine whether the user can permanently delete the model.
+     */
+    public function forceDelete(User $user, Pembelian $pembelian): bool
+    {
+
+        return false;
+    }
+}
